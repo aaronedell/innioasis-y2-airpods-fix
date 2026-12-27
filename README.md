@@ -1,9 +1,18 @@
 # Innioasis Y2 Discovery for AirPods Pro 3
 
-> [!WARNING]
-> **Experimental workaround. Never tested on hardware.** The modified image has never been booted on a Y2. Discovery, wheel controls, pairing, audio, reconnection and rollback are all unverified.
+**AirPods Pro 3 paired and played music on an Innioasis Y2 running 3.2.8 FM with Y2 Discovery installed.** Squeezing the stem paused and resumed playback. The higher volume setting persisted after reconnecting. This result covers one player and one pair of AirPods.
 
-On a Y2 running stock **3.2.8 FM**, other Bluetooth devices appeared during a search while AirPods Pro 3 stayed invisible with their case light flashing white. The stock launcher filters some discovery results. We don't yet know whether Android reported these AirPods to the launcher.
+## Hardware test
+
+We tested [build 3276efc](https://github.com/aaronedell/innioasis-y2-airpods-fix/commit/3276efc39bc64e0e3e1f1d21d8c573d277633e66) with Updater CE 2.5.6.5 on macOS and Keep Data enabled. Three details mattered during setup.
+
+- **Black screen after flashing.** After Updater reported success, the Y2 initially showed no logo and did not respond. With USB disconnected, a [soft reset](https://www.innioasis.com/a/docs/y2/reset-your-device) got it to the main menu. Gently press and release the marked RESET pinhole, wait a few seconds, then hold Power/OK for about three seconds. No factory reset or second flash was needed.
+- **Unnamed devices.** Y2 Discovery showed seven results, most unnamed. We used the AirPods’ Bluetooth address saved on a Mac to identify the correct entry. Match the full address before pairing.
+- **Music sounded silent at first.** The playback timer advanced, but the music was barely audible. Keeping the Y2 volume low and [swiping up on the AirPod stem](https://support.apple.com/guide/airpods/use-controls-and-gestures-with-your-airpods-devb2c431317/web) one step at a time made it louder. **The increased volume was remembered after reconnecting**, so we only needed to adjust it once.
+
+## What the picker changes
+
+On [stock 3.2.8 FM](https://github.com/y1-community/y1-stock-rom/issues/3), other Bluetooth devices appeared during a search while AirPods Pro 3 stayed invisible with their case light flashing white. The stock launcher filters some discovery results. We haven't confirmed which condition excluded the AirPods.
 
 Y2 Discovery adds a second picker that keeps unnamed and unclassified devices visible and updates them as more information arrives. It cannot help if Android never reports the device. The stock launcher, radio firmware and audio codecs stay unchanged.
 
@@ -34,7 +43,7 @@ The [3.2.8 FM release](https://github.com/y1-community/y1-stock-rom/releases/tag
 
 The downloaded rom_y2.zip matched the GitHub asset SHA-256 `72255744d040f6348c9b4d2b71555f6826f87829fd75a91fedebef2943aa8113`. Its embedded readback manifest dated Nov 13 lists a different system hash from the packaged Nov 26 system.img. The reason is unconfirmed. The restore ZIP reproduces the actual released image, SHA-256 `40636c913f404d60770adb42f223852c62a2095fc2af4b352c4a394edde2f547`. It is not a backup of this individual player. The original image has an end-of-inode-bitmap padding warning in e2fsck. The newly written image passes e2fsck -fn.
 
-The build verifies every original path, mode, owner, group, regular file digest and symlink target. It adds /system/app/Y2Discovery.apk with the ordinary system-file label. Both ZIPs mark only ANDROID (system.img) downloadable. MBR and EBR1 are disabled reference files for Updater CE's layout check. Offline tests exercised the installed Mac Updater's parser and write planner with simulated partition table reads for two address layouts. A live USB install and recovery have not been tested. The build writes archive digests to `packages/SHA256SUMS`.
+The build verifies every original path, mode, owner, group, regular file digest and symlink target. It adds /system/app/Y2Discovery.apk with the ordinary system-file label. Both ZIPs mark only ANDROID (system.img) downloadable. MBR and EBR1 are disabled reference files for Updater CE's layout check. Offline tests exercised the installed Mac Updater's parser and write planner with simulated partition table reads for two address layouts. On the test Y2, Updater reported writing and verifying only ANDROID. Rollback remains untested. The build writes archive digests to `packages/SHA256SUMS`.
 
 ## Rebuild
 
