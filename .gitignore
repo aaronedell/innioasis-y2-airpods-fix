@@ -1,0 +1,11 @@
+/packages/
+*.apk
+*.img
+*.zip
+*.jks
+*.keystore
+*.class
+*.dex
+.DS_Store
+__pycache__/
+.venv/
