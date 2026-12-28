@@ -16,7 +16,13 @@ On [stock 3.2.8 FM](https://github.com/y1-community/y1-stock-rom/issues/3), othe
 
 Y2 Discovery adds a second picker that keeps unnamed and unclassified devices visible and updates them as more information arrives. It cannot help if Android never reports the device. The stock launcher, radio firmware and audio codecs stay unchanged.
 
-This unofficial project contains source, tests and build scripts. The [build instructions](#rebuild) generate both ZIPs locally from the [stock 3.2.8 FM release](https://github.com/y1-community/y1-stock-rom/releases/tag/3.2.8-fm). No firmware images or signing keys are distributed here.
+## Download
+
+**Only for an Innioasis Y2 already running Original Software 3.2.8 FM.** Check the FM designation on the player yourself. Updater's version check compares only the numbers. This is an unofficial community build.
+
+Download `rom_y2.zip` and `rom_y2.zip.sha256` from [Y2 Discovery v0.1.0](https://github.com/aaronedell/innioasis-y2-airpods-fix/releases/tag/v0.1.0). On macOS, run `shasum -a 256 -c rom_y2.zip.sha256` in the download folder. Stop if verification fails.
+
+The release uses the [stock 3.2.8 FM image](https://github.com/y1-community/y1-stock-rom/releases/tag/3.2.8-fm) with one added app. Only `fw_package.ini` changed since the hardware test, to identify the project, required base and setup instructions. The system image, scatter file and partition references match the tested files byte for byte. The [build instructions](#rebuild) generate the test and restore ZIPs locally. The restore ZIP is separate from the download.
 
 ## Before installing
 
@@ -26,7 +32,7 @@ This unofficial project contains source, tests and build scripts. The [build ins
 
 ## Install and test
 
-1. In [Innioasis Updater CE](https://innioasis.app/guide.html) on the Mac, use **Install from a file** and choose `packages/Y2-3.2.8-FM-Discovery-test.zip`. Confirm the target is Y2. Keep user data. Use the normal download-only install flow. If the tool requests a format, other partition writes, missing files or an address override, stop. Do not override a layout or verification failure.
+1. In [Innioasis Updater CE](https://innioasis.app/guide.html) on the Mac, use **Install from a file** and choose the verified Y2 Discovery `rom_y2.zip` or your local `packages/Y2-3.2.8-FM-Discovery-test.zip`. The stock download has the same filename as the release, so keep them in separate folders. Confirm the target is Y2. Keep user data. Use the normal download-only install flow. If the tool requests a format, other partition writes, missing files or an address override, stop. Do not override a layout or verification failure.
 2. Follow the Updater prompts for powering off and connecting over USB. Wait for completion before disconnecting. The original About version stays the same.
 3. Open Bluetooth and let a search complete. Start a second search **within 90 seconds of the first starting**. An automatic search counts. The separate **Y2 Discovery** screen should open. If it does not, report that outcome separately from a screen that opens with zero results.
 4. After scanning ends, put both AirPods in the case, open the lid next to the player and double-tap the front until the light flashes white. Select **Search again** inside Y2 Discovery. This ensures the picker is already listening for the first results. Leave the lid open. Turn the wheel or press previous/next to review all results, including unnamed devices. The first row is the search command.

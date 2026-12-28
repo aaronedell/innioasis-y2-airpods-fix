@@ -85,7 +85,10 @@ print("Verified", len(before), "original entries and one new app", flush=True)
 checks = []
 for image, name in [(trial, "Discovery-test"), (original, "Stock-restore")]:
     path = output / ("Y2-3.2.8-FM-" + name + ".zip")
-    ini = f"""[Firmware]
+    if image == trial:
+        ini = Path(__file__).with_name("fw_package.ini").read_text(encoding="utf-8")
+    else:
+        ini = f"""[Firmware]
 software_name = Y2 {name}
 version = 3.2.8
 target_model = Y2
